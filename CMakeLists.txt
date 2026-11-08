@@ -8,14 +8,14 @@ project(
   VERSION ${HYPRLANG_VERSION}
   DESCRIPTION "A library to parse hypr config files")
 
+option(BUILD_SHARED_LIBS "Build shared libraries" ON)
+
 include(CTest)
 include(GNUInstallDirs)
 
 set(PREFIX ${CMAKE_INSTALL_PREFIX})
 set(INCLUDE ${CMAKE_INSTALL_FULL_INCLUDEDIR})
 set(LIBDIR ${CMAKE_INSTALL_FULL_LIBDIR})
-
-configure_file(hyprlang.pc.in hyprlang.pc @ONLY)
 
 add_compile_definitions($<$<CONFIG:Debug>:HYPRLAND_DEBUG>)
 add_compile_options($<$<NOT:$<CONFIG:Debug>>:-O3>)
@@ -32,11 +32,16 @@ add_compile_options(
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 
 find_package(PkgConfig REQUIRED)
-pkg_check_modules(deps REQUIRED IMPORTED_TARGET hyprutils>=0.7.1)
+
+set(PKGCONF_DEPS_PRIVATE "hyprutils >= 0.7.1")
+pkg_check_modules(deps REQUIRED IMPORTED_TARGET ${PKGCONF_DEPS_PRIVATE})
+
+list(JOIN PKGCONF_DEPS_PRIVATE ", " PKGCONF_DEPS_PRIVATE_STR)
+configure_file(hyprlang.pc.in hyprlang.pc @ONLY)
 
 file(GLOB_RECURSE SRCFILES CONFIGURE_DEPENDS "src/*.cpp" "include/hyprlang.hpp")
 
-add_library(hyprlang SHARED ${SRCFILES})
+add_library(hyprlang ${SRCFILES})
 target_include_directories(
   hyprlang
   PUBLIC "./include"

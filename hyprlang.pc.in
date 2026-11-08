@@ -6,5 +6,6 @@ Name: hyprlang
 URL: https://github.com/hyprwm/hyprlang
 Description: The official implementation library for the hypr config language.
 Version: @HYPRLANG_VERSION@
+Requires.private: @PKGCONF_DEPS_PRIVATE_STR@
 Cflags: -I${includedir}
 Libs: -L${libdir} -lhyprlang
