@@ -54,6 +54,10 @@ set_target_properties(
 
 target_link_libraries(hyprlang PkgConfig::deps)
 
+# Bind our own calls to our own functions. Otherwise a host exporting a symbol
+# with the same name would interpose it.
+target_link_options(hyprlang PRIVATE -Wl,-Bsymbolic-functions)
+
 add_library(hypr::hyprlang ALIAS hyprlang)
 install(TARGETS hyprlang)
 
