@@ -17,13 +17,8 @@ set(LIBDIR ${CMAKE_INSTALL_FULL_LIBDIR})
 
 configure_file(hyprlang.pc.in hyprlang.pc @ONLY)
 
-if(CMAKE_BUILD_TYPE MATCHES Debug OR CMAKE_BUILD_TYPE MATCHES DEBUG)
-  message(STATUS "Configuring hyprlang in Debug")
-  add_compile_definitions(HYPRLAND_DEBUG)
-else()
-  add_compile_options(-O3)
-  message(STATUS "Configuring hyprlang in Release")
-endif()
+add_compile_definitions($<$<CONFIG:Debug>:HYPRLAND_DEBUG>)
+add_compile_options($<$<NOT:$<CONFIG:Debug>>:-O3>)
 
 add_compile_definitions(HYPRLANG_INTERNAL)
 
